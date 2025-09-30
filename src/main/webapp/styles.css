@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Blurred background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://upload.wikimedia.org/wikipedia/commons/6/6d/Sidhu_Moose_Wala_during_the_shooting_of_his_film_Moosa_Jatt.jpg")
+              no-repeat center center;
+  background-size: cover;
+  filter: blur(15px);
+  transform: scale(1.1);
+  z-index: -1;
+}
+
+/* Main image */
+.main-image {
+  max-width: 90%;
+  max-height: 90vh;
+  z-index: 1;
+}
+
+/* Card with transparent glass effect */
+.main-card {
+  max-width: 900px;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+
+  /* move card to top-left */
+  position: absolute;
+  top: 40px;
+  left: 40px;
+}
+
+/* Form area */
+.form-area {
+  flex: 1;
+}
+
+/* Pet image (right side) */
+.pet-side {
+  width: 120px;
+  flex: 0 0 120px;
+}
+
+.pet-side img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Submit button */
+.actions {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.actions button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #0b72e7;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.actions button:hover {
+  background-color: #095ac4;
+}
+
+/* Responsive tweak (mobile screens) */
+@media (max-width: 768px) {
+  body {
+    background-position: center 30%;
+  }
+
+  .main-card {
+    flex-direction: column;
+    width: calc(100% - 32px);
+    top: 20px;
+    left: 20px;
+  }
+
+  .pet-side {
+    align-self: center;
+  }
+}
